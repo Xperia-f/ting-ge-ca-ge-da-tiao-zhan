@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>版本馆 · 听歌识曲 · 猜歌大挑战</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#0a0714; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.12);
+    --pink:#ff3d84; --purple:#8b5cf6; --cyan:#22d3ee; --gold:#ffd166;
+    --green:#34d399; --txt:#f4f1ff; --dim:#a79dc4;
+  }
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+    font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  body{min-height:100vh;padding:0 18px 56px;
+    background:
+      radial-gradient(900px 520px at 10% -10%, rgba(255,61,132,.26), transparent 62%),
+      radial-gradient(820px 520px at 95% -4%, rgba(139,92,246,.24), transparent 64%),
+      var(--bg);}
+  .wrap{max-width:720px;margin:0 auto}
+  header{padding:44px 0 8px}
+  .kicker{font-size:11px;letter-spacing:.34em;color:var(--dim);text-transform:uppercase;margin-bottom:10px}
+  h1{margin:0;font-size:34px;line-height:1.15;letter-spacing:-.5px}
+  h1 span{background:linear-gradient(92deg,var(--pink),var(--purple) 52%,var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin:12px 0 0;color:var(--dim);font-size:14px;line-height:1.7}
+  .sub b{color:var(--gold);font-weight:600}
+  .back{display:inline-flex;align-items:center;gap:6px;margin-top:20px;padding:9px 15px;
+    border:1px solid rgba(255,61,132,.5);border-radius:999px;color:#ff8ab8;
+    text-decoration:none;font-size:13px;font-weight:600;background:rgba(255,61,132,.08)}
+  .timeline{margin:30px 0 0;position:relative;padding-left:22px}
+  .timeline::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;
+    background:linear-gradient(180deg,rgba(255,61,132,.65),rgba(139,92,246,.45),rgba(34,211,238,.35))}
+  .item{position:relative;margin-bottom:16px}
+  .item::before{content:"";position:absolute;left:-21px;top:24px;width:12px;height:12px;border-radius:50%;
+    background:var(--bg);border:2px solid rgba(255,61,132,.85);box-shadow:0 0 0 4px rgba(255,61,132,.12)}
+  .item.cur::before{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,209,102,.16)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;
+    backdrop-filter:blur(6px)}
+  .item.cur .card{border-color:rgba(255,209,102,.44);background:rgba(255,209,102,.06)}
+  .vrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .ver{font-size:19px;font-weight:700;letter-spacing:-.2px}
+  .tag{font-size:10px;padding:3px 8px;border-radius:999px;font-weight:700;letter-spacing:.04em}
+  .tag.cur{background:rgba(255,209,102,.18);color:var(--gold);border:1px solid rgba(255,209,102,.42)}
+  .tag.new{background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.36)}
+  .name{margin:7px 0 0;font-size:14px;color:#e6e0ff;font-weight:600}
+  .desc{margin:6px 0 0;font-size:13px;color:var(--dim);line-height:1.65}
+  ul.diff{margin:11px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+  ul.diff li{font-size:12.5px;color:#cfc7ea;padding-left:16px;position:relative;line-height:1.55}
+  ul.diff li::before{content:"+";position:absolute;left:0;color:var(--green);font-weight:700}
+  .go{display:block;margin-top:13px;text-align:center;padding:11px;border-radius:11px;text-decoration:none;
+    font-size:14px;font-weight:700;letter-spacing:.02em;
+    background:linear-gradient(92deg,rgba(255,61,132,.9),rgba(139,92,246,.9));color:#fff}
+  .item.cur .go{background:linear-gradient(92deg,rgba(255,209,102,.92),rgba(255,61,132,.86));color:#1a1024}
+  footer{margin-top:30px;text-align:center;color:#7c739b;font-size:11.5px;line-height:1.9}
+  footer a{color:#ff8ab8;text-decoration:none}
+  .note{margin-top:22px;padding:13px 14px;border-radius:13px;font-size:12px;line-height:1.7;
+    color:#cfc7ea;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.26)}
+  .note b{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Version Museum</div>
+    <h1><span>版本馆</span></h1>
+    <p class="sub">这些版本全部在 <b>同一天</b> 里从 v1.0.1B 一路做到 v2.0.3。<br>点开任意一版，就能玩到它当时的样子——每个版本的存档互相独立，不会串。</p>
+    <a class="back" href="./">← 回到最新版</a>
+  </header>
+
+  <div class="timeline">
+
+    <div class="item">
+      <div class="card">
+        <div class="vrow"><span class="ver">v1.0.1B</span><span class="tag new">起点</span></div>
+        <p class="name">功能铺满，但还没往上盖</p>
+        <p class="desc">九大模块全部就位：猜歌、边唱边猜、歌手配对、寻找、电子试卷、歌词续写、抽卡配对、抽卡商店、对战大厅。这一版还在修“抽卡打不开、点开始不跳”的老问题。</p>
+        <ul class="diff">
+          <li>还没有抢答模式、徽章墙、成绩图</li>
+          <li>歌单只能一首首导入，不能粘贴</li>
+          <li>联机是“各答各的”，看不到对手</li>
+        </ul>
+        <a class="go" href="v1.0.1B.html">去玩 v1.0.1B →</a>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="card">
+        <div class="vrow"><span class="ver">v2.0.0</span><span class="tag new">大版本</span></div>
+        <p class="name">第一次真正长大</p>
+        <p class="desc">功能第一次“往下挖”而不是“往宽铺”。四项新东西一起上，玩法层次整个变了。</p>
+        <ul class="diff">
+          <li>抢答模式：6 秒、一条命、分数 +50%</li>
+          <li>歌手徽章墙：猜对某位歌手的歌慢慢点亮</li>
+          <li>成绩图：现场生成可分享的战绩卡片</li>
+          <li>自定义歌单：粘贴一段文字就能识别成曲库</li>
+        </ul>
+        <a class="go" href="v2.0.0.html">去玩 v2.0.0 →</a>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="card">
+        <div class="vrow"><span class="ver">v2.0.1</span><span class="tag new">有身份了</span></div>
+        <p class="name">你终于有了“你的存档”</p>
+        <p class="desc">第一次有了账号概念。用微信昵称 + 微信号建号，每个号存档独立，删号即丢档——存档从此是你自己的。</p>
+        <ul class="diff">
+          <li>本地账号：昵称 + 微信号即账号名</li>
+          <li>每号存档隔离，别人的进度不会盖掉你的</li>
+          <li>房间号可复制、可扫码，房主切页房间不散</li>
+        </ul>
+        <a class="go" href="v2.0.1.html">去玩 v2.0.1 →</a>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="card">
+        <div class="vrow"><span class="ver">v2.0.2</span><span class="tag new">有仪式感</span></div>
+        <p class="name">联机开始像一场比赛</p>
+        <p class="desc">排位改成真人排位房，人机降级成“AI 陪练，不计段位”。加了一套开场流程，对局开始前有 60 秒准备厅。</p>
+        <ul class="diff">
+          <li>60 秒准备厅 + 3-2-1 倒计时动效</li>
+          <li>5 条 AI 女声播报打包进本地</li>
+          <li>真人排位结算；AI 陪练不再动段位</li>
+        </ul>
+        <a class="go" href="v2.0.2.html">去玩 v2.0.2 →</a>
+      </div>
+    </div>
+
+    <div class="item cur">
+      <div class="card">
+        <div class="vrow"><span class="ver">v2.0.3</span><span class="tag cur">当前版本</span></div>
+        <p class="name">联机终于成真</p>
+        <p class="desc">在这之前，所谓“联机”其实是两边各自出题、各答各的。这一版把题目真正对齐了：同题、同序、能看见对手。</p>
+        <ul class="diff">
+          <li>双方同题同序，一题一题对齐</li>
+          <li>实时显示对手：第 X 题 ✔答对 / ✘答错 / 还未作答</li>
+          <li>收到回执显示「题目已同步」</li>
+        </ul>
+        <a class="go" href="./">去玩 v2.0.3（最新）→</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <b>存档提示：</b>每个历史版本的存档都和最新版<b>完全隔离</b>，在里面抽卡、加分都不会影响你在最新版的进度。反过来，最新版的存档也不会被旧版读到或改坏。
+  </div>
+
+  <footer>
+    听歌识曲 · 猜歌大挑战<br>
+    © 2026 Xperia-f　保留所有权利<br>
+    <a href="https://github.com/Xperia-f/ting-ge-ca-ge-da-tiao-zhan" target="_blank" rel="noopener">GitHub 仓库</a>
+  </footer>
+</div>
+</body>
+</html>
